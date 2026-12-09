@@ -9,7 +9,7 @@ class BarangController extends Controller
 {
     private function satuanAktif()
     {
-        return DB::select("SELECT `Kode Satuan`, `Nama Satuan` FROM v_satuan WHERE `Status` = 'Aktif' ORDER BY `Nama Satuan`");
+        return DB::select("SELECT `Kode Satuan`, `Nama Satuan` FROM v_satuan WHERE `Status` COLLATE utf8mb4_0900_ai_ci = 'Aktif' COLLATE utf8mb4_0900_ai_ci");
     }
 
     private function aturan(): array

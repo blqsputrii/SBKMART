@@ -61,7 +61,8 @@ class PengadaanController extends Controller
 
         $berhasil = 0;
         $gagal = [];
-        foreach ($request->items as $i) {DB::statement('CALL sp_proses_transaksi(?, ?, ?, ?, ?, ?, ?, @id_penerimaan, @pesan)', ['D', session('user_id'), $id, $i['idbarang'], $i['jumlah'], null, 0]);
+        foreach ($request->items as $i) {
+            DB::statement('CALL sp_proses_transaksi(?, ?, ?, ?, ?, ?, ?, @id_penerimaan, @pesan)', ['D', session('user_id'), $id, $i['idbarang'], $i['jumlah'], null, 0]);
             $hasil = DB::select('SELECT @pesan AS pesan')[0];
             if ($hasil->pesan === 'OK') {$berhasil++;}
             else {$nama = DB::select('SELECT `Nama Barang` AS nama FROM v_barang WHERE `Kode Barang` = ?', [$i['idbarang']]);
